@@ -187,7 +187,7 @@ export function Desk() {
                 <span className="label">{(bt?.rawPredictions ?? 0).toLocaleString()} UNGATED CALLS</span>
               </div>
               <div className="meter-track">
-                <div className="fill" style={{ width: `${(bt?.rawAccuracy ?? 0) * 100}%` }} />
+                <div className={`fill ${bt && bt.rawPredictions ? (bt.rawAccuracy >= 0.5 ? "up" : "down") : ""}`} style={{ width: `${(bt?.rawAccuracy ?? 0) * 100}%` }} />
                 <div className="mark" style={{ left: "50%" }} title="50% = coin flip" />
               </div>
             </div>
@@ -285,7 +285,7 @@ function MarketRow({ sig, active, onPick, now }: { sig: LiveSignal; active: bool
   return (
     <>
       <button className="mkt" aria-pressed={active} onClick={onPick} title={sig.slug}>
-        <div className={`mkt-code${dir === "DOWN" ? " cold" : ""}`}>{code}</div>
+        <div className={`mkt-code${dir === "DOWN" ? " cold" : dir === "UP" ? " hot" : ""}`}>{code}</div>
         <div style={{ minWidth: 0 }}>
           <div className="mkt-title">
             {sig.short}{" "}

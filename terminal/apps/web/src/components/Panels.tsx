@@ -53,7 +53,7 @@ export function VotePanel({ signal }: { signal: LiveSignal | null }) {
           {ind.votes.map((v) => (
             <span
               key={v.name}
-              className={`tag ${v.vote === null ? "neutral" : v.vote === "UP" ? "" : "cold"}`}
+              className={`tag ${v.vote === null ? "neutral" : v.vote === "UP" ? "hot" : "cold"}`}
               title={v.value === null ? "inactive" : `value ${v.value.toFixed(4)}`}
             >
               {v.name} {v.vote === null ? "·" : v.vote === "UP" ? "▲" : "▼"}
